@@ -340,7 +340,7 @@ class Matrix(np.ndarray):
             # iterable returns square matrix
             key = list(key)
             if key and all(isinstance(k, (bool, np.bool_)) for k in key):
-                positions = [i for i, k in enumerate(key) if k]
+                positions = np.arange(len(self))[key].tolist()
             else:
                 positions = [trafo(k) for k in key]
             sub = super().__getitem__(np.ix_(positions, positions))
